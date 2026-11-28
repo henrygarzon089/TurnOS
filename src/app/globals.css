@@ -27,7 +27,7 @@
   --color-accent-ink: #ffffff;
   --color-accent-soft: #fbeaec; /* fondo de alerta */
   --color-accent-on-brand: #ff5a68; /* "Llamando" y punto en vivo sobre navy (4,96:1, es texto en el televisor) */
-  --color-accent-mark: #f0394a; /* tornillo del logo sobre navy (3,87:1, no es texto) */
+  --color-accent-mark: #f0394a; /* aro del logo sobre navy (3,87:1, no es texto; REQ-105) */
   --color-link: #2d55d6; /* Azul Gamma: enlaces de texto y anillo de foco (REQ-091.3) */
   --color-warn-on-brand: #f2c46d; /* "En pausa" sobre azul marino (televisor) */
   --color-ok-on-brand: #7fd39a; /* "Libre" sobre azul marino (televisor) */

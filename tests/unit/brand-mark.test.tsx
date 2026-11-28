@@ -11,26 +11,44 @@ import { BRAND_NAME } from "@/lib/brand";
 /** T-243 · logo y nombre Gamma Club (REQ-091.6, REQ-091.7, REQ-091.9; design §27.3). */
 
 describe("REQ-091.7 símbolo de Gamma Club", () => {
-  it("REQ-091.7 la versión positiva va en navy con el tornillo en Rojo Gamma y se anuncia como Gamma Club", () => {
+  /** T-243; v2.0 del manual en T-340 (REQ-105.1, REQ-105.2; design §37). */
+  const ring = (svg: string) => svg.match(/<path[^>]*data-part="aro"[^>]*>/)?.[0] ?? "";
+  const screw = (svg: string) => svg.match(/<circle[^>]*data-part="tornillo"[^>]*>/)?.[0] ?? "";
+
+  it("REQ-091.7 REQ-105.1 la versión positiva va en navy, inclinada −12°, con el aro en Rojo Gamma y se anuncia como Gamma Club", () => {
     const svg = renderToStaticMarkup(<GammaMark variant="positivo" size={72} />);
     expect(svg).toContain('role="img"');
     expect(svg).toContain('aria-label="Gamma Club"');
-    expect(svg).toContain("fill-brand");
-    expect(svg).toMatch(/<circle[^>]*class="fill-accent"/);
+    expect(svg).toContain('transform="rotate(-12 50 50)"');
+    expect(svg.match(/<path[^>]*data-part="hoja"[^>]*class="fill-brand/g)).toHaveLength(2);
+    expect(ring(svg)).toContain("M46 59 C37 68 40 80 50 80 C60 80 63 68 54 59");
+    expect(ring(svg)).toContain('class="stroke-accent"');
+    expect(ring(svg)).toContain('fill="none"');
+    // El tornillo ya no es rojo: va del color del fondo (v2.0)
+    expect(screw(svg)).toContain('r="3"');
+    expect(screw(svg)).toContain('class="fill-card"');
     expect(svg).not.toMatch(/#[0-9a-f]{3,8}\b/i); // solo tokens (REQ-078.1)
   });
 
-  it("REQ-091.7 la versión negativa va en crema con el tornillo rojo de navy", () => {
+  it("REQ-091.7 REQ-105.1 la versión negativa va en crema con el aro rojo de navy y el tornillo navy", () => {
     const svg = renderToStaticMarkup(<GammaMark variant="negativo" size={64} />);
-    expect(svg).toContain("fill-surface");
-    expect(svg).toMatch(/<circle[^>]*class="fill-accent-mark"/);
+    expect(svg.match(/<path[^>]*data-part="hoja"[^>]*class="fill-surface/g)).toHaveLength(2);
+    expect(ring(svg)).toContain('class="stroke-accent-mark"');
+    expect(screw(svg)).toContain('class="fill-brand"');
+    // el filo de la hoja de encima va del color del fondo
+    expect(svg).toMatch(/data-part="hoja"[^>]*class="fill-surface stroke-brand"/);
   });
 
-  it("REQ-091.7 bajo 40 px usa el ícono simplificado (anillo grueso, hojas anchas)", () => {
+  it("REQ-091.7 REQ-105.2 bajo 40 px usa el ícono simplificado (hojas anchas, aro grueso) con la misma inclinación", () => {
     const small = renderToStaticMarkup(<GammaMark variant="positivo" size={24} />);
     const big = renderToStaticMarkup(<GammaMark variant="positivo" size={40} />);
     expect(small).toContain('data-version="simplificado"');
-    expect(small).toContain('r="13"');
+    expect(small).toContain('transform="rotate(-12 50 50)"');
+    expect(small).toContain("M90 8 L42 56 L48 64 L58 54 Q76 36 90 8 Z");
+    expect(small).toMatch(
+      /<circle[^>]*cy="74"[^>]*r="10"[^>]*stroke-width="10"[^>]*class="stroke-accent"/,
+    );
+    expect(small).not.toContain('data-part="tornillo"');
     expect(big).toContain('data-version="completo"');
   });
 
@@ -81,6 +99,32 @@ describe("REQ-091.9 portada sin logo", () => {
     const html = renderToStaticMarkup(<PublicHeader name="Gamma Club" />);
     expect(html).toContain('data-variant="negativo"');
     expect(html).not.toMatch(/>GC</);
+  });
+});
+
+describe("REQ-105.4 archivos de marca v2.0", () => {
+  it("REQ-105.4 los SVG de docs/marca/logos son los del manual v2.0 y el README enlaza el manual nuevo", () => {
+    const dir = "docs/marca/logos";
+    for (const f of [
+      "simbolo-positivo.svg",
+      "simbolo-negativo.svg",
+      "simbolo-mono-navy.svg",
+      "simbolo-mono-blanco.svg",
+      "icono-cuadro-navy.svg",
+      "icono-cuadro-crema.svg",
+      "logo-principal-positivo.svg",
+      "logo-principal-negativo.svg",
+    ]) {
+      const svg = readFileSync(`${dir}/${f}`, "utf8");
+      expect([f, svg.includes('transform="rotate(-12 50 50)"')]).toEqual([f, true]);
+      expect([f, svg.includes("M46 59 C37 68 40 80 50 80 C60 80 63 68 54 59")]).toEqual([f, true]);
+      expect([f, svg.includes("<polygon")]).toEqual([f, false]); // nada de la v1.0
+    }
+    expect(readFileSync(`${dir}/icono-simplificado.svg`, "utf8")).toContain('r="10"');
+    const readme = readFileSync("docs/marca/README.md", "utf8");
+    expect(readme).toContain("v2.0");
+    expect(readme).toContain("https://claude.ai/artifact/Q8P5yM5xncXiRNzbq4Yk4b");
+    expect(readme).not.toMatch(/tornillo rojo/i);
   });
 });
 
