@@ -3796,7 +3796,7 @@ numerar. Máximo ~15 líneas.
   (REQ-103.1…103.5), barberos admin; E2E móvil: abrir "Ver más" de un servicio y de un barbero sin
   desborde a 360 px.
 
-## 36. Hito 30 — Símbolo del manual de marca v2.0 (REQ-104, ADR-083)
+## 37. Hito 31 — Símbolo del manual de marca v2.0 (REQ-105, ADR-084)
 
 - **Símbolo completo** (caja 100, `rotate(-12 50 50)`): hoja derecha
   `M88 12 L44 54 L47 60 L56 53 Q74 36 88 12 Z`; hoja izquierda

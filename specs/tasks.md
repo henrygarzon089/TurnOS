@@ -3410,20 +3410,22 @@ T-088 y T-089 quedan libres (reservados para el Hito 8 si hace falta partir una 
   horario a las 10 en "Horario y QR", llena las descripciones y aprueba (ADR nuevo).
 
 
-## Hito 30 — Símbolo del manual de marca v2.0 (REQ-104, ADR-083)
+## Hito 31 — Símbolo del manual de marca v2.0 (REQ-105, ADR-084)
 
-> Propuesta (2026-11-28). Orden: T-330 → T-331 → T-332.
+> Aprobada por Henry el 2026-11-28 (ADR-084). Orden: T-340 → T-341 → T-342.
+> Renumerado (2026-11-28): se propuso como Hito 30, REQ-104, ADR-083 y T-330…T-332, pero esos
+> números ya los tenía la agenda compartida con Fresha (rama `claude/puente-google-calendar`).
 
-### [ ] T-330 · Símbolo v2.0 en el código
-- REQ: REQ-104.1, REQ-104.2 · `GammaMark.tsx`, `brand-mark.test.tsx`.
+### [ ] T-340 · Símbolo v2.0 en el código
+- REQ: REQ-105.1, REQ-105.2 · `GammaMark.tsx`, `brand-mark.test.tsx`.
 - Modelo: Opus 5.5. Complejidad: baja.
 
-### [ ] T-331 · Íconos, favicon y archivos de marca v2.0
-- REQ: REQ-104.3, REQ-104.4 · `scripts/brand-icons.ts`, `public/icons/`, `favicon.ico`,
+### [ ] T-341 · Íconos, favicon y archivos de marca v2.0
+- REQ: REQ-105.3, REQ-105.4 · `scripts/brand-icons.ts`, `public/icons/`, `favicon.ico`,
   `docs/marca/`.
 - Modelo: Opus 5.5. Complejidad: baja.
 
-### [ ] T-332 · Validación Hito 30
+### [ ] T-342 · Validación Hito 31
 - Terminado: `pnpm trace --hito=30` sin huecos; desplegado; Henry sube el logo nuevo en "Negocio",
   reinstala la app si quiere ver el ícono nuevo y aprueba (ADR nuevo).
 

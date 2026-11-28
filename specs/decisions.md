@@ -1502,8 +1502,9 @@
 - Consecuencias: una migración pequeña que Henry aplica antes del deploy; un campo más en
   Barberos que Henry llena; la web no cambia de ruta ni de datos sensibles.
 
-## ADR-083 · Hito 30: símbolo del manual de marca v2.0
-- Estado: **propuesta** (2026-11-28)
+## ADR-084 · Hito 31: símbolo del manual de marca v2.0
+- Estado: **aceptada** (Henry, 2026-11-28: "Aprobada, constrúyela", con PA-H31-1 según la
+  propuesta)
 - Contexto: el manual v2.0 de Henry cambia el símbolo (tijera inclinada −12° con aro rojo; antes,
   tijera recta con tornillo rojo). Colores, tipografía y reglas de uso se mantienen.
 - Decisión: (1) `GammaMark` dibuja el símbolo v2.0 completo y simplificado con los mismos tokens
