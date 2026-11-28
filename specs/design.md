@@ -3795,3 +3795,19 @@ numerar. Máximo ~15 líneas.
   `get_public_site` sin celular); unit `site.test.ts` (agrupación), `site-home.test.tsx`
   (REQ-103.1…103.5), barberos admin; E2E móvil: abrir "Ver más" de un servicio y de un barbero sin
   desborde a 360 px.
+
+## 36. Hito 30 — Símbolo del manual de marca v2.0 (REQ-104, ADR-083)
+
+- **Símbolo completo** (caja 100, `rotate(-12 50 50)`): hoja derecha
+  `M88 12 L44 54 L47 60 L56 53 Q74 36 88 12 Z`; hoja izquierda
+  `M12 12 L56 54 L53 60 L44 53 Q26 36 12 12 Z` con trazo 2,5 del color del fondo; aro
+  `M46 59 C37 68 40 80 50 80 C60 80 63 68 54 59` (trazo 6, rojo); tornillo `circle 50,49 r3` del
+  color del fondo.
+- **Simplificado** (< 40 px): hojas `M90 8 L42 56 L48 64 L58 54 Q76 36 90 8 Z` y
+  `M10 8 L58 56 L52 64 L42 54 Q24 36 10 8 Z`, aro `circle 50,74 r10` trazo 10.
+- **Colores**: positivo = hojas `fill-brand`, fondo `fill/stroke-card`, aro `stroke-accent`;
+  negativo = hojas `fill-surface`, fondo `fill/stroke-brand`, aro `stroke-accent-mark`.
+- **Íconos**: cuadro `#14254A` rx 24, símbolo crema, aro `#F0394A`; enmascarable a sangre con el
+  símbolo dentro del 80 % central.
+- **Pruebas**: `brand-mark.test.tsx` (inclinación, aro rojo, tornillo del color del fondo,
+  simplificado bajo 40 px) y `brand-icons.test.ts` (centro navy, símbolo crema, aro rojo; tamaños).

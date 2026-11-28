@@ -3409,6 +3409,24 @@ T-088 y T-089 quedan libres (reservados para el Hito 8 si hace falta partir una 
 - Terminado: `pnpm trace --hito=29` sin huecos; 0082 en producción; desplegado; Henry cambia el
   horario a las 10 en "Horario y QR", llena las descripciones y aprueba (ADR nuevo).
 
+
+## Hito 30 — Símbolo del manual de marca v2.0 (REQ-104, ADR-083)
+
+> Propuesta (2026-11-28). Orden: T-330 → T-331 → T-332.
+
+### [ ] T-330 · Símbolo v2.0 en el código
+- REQ: REQ-104.1, REQ-104.2 · `GammaMark.tsx`, `brand-mark.test.tsx`.
+- Modelo: Opus 5.5. Complejidad: baja.
+
+### [ ] T-331 · Íconos, favicon y archivos de marca v2.0
+- REQ: REQ-104.3, REQ-104.4 · `scripts/brand-icons.ts`, `public/icons/`, `favicon.ico`,
+  `docs/marca/`.
+- Modelo: Opus 5.5. Complejidad: baja.
+
+### [ ] T-332 · Validación Hito 30
+- Terminado: `pnpm trace --hito=30` sin huecos; desplegado; Henry sube el logo nuevo en "Negocio",
+  reinstala la app si quiere ver el ícono nuevo y aprueba (ADR nuevo).
+
 ---
 
 ---
