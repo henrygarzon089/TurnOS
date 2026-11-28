@@ -1,8 +1,12 @@
-# Gamma Club — Manual de marca v1.0 (noviembre 2026)
+# Gamma Club — Manual de marca v2.0 (noviembre 2026)
 
 Fuente de verdad de la marca: el manual de Henry en
-https://claude.ai/artifact/PJE1WJHQXCm3xhpUAm1Dha (9 páginas). Este archivo lo resume para el
-repo; si cambian, manda el manual. Los logos en SVG están en [`logos/`](logos/).
+https://claude.ai/artifact/Q8P5yM5xncXiRNzbq4Yk4b (v2.0, 2026-11-28; la v1.0 era
+https://claude.ai/artifact/PJE1WJHQXCm3xhpUAm1Dha). Este archivo lo resume para el repo; si
+cambian, manda el manual. Los logos en SVG están en [`logos/`](logos/) y los genera
+`pnpm tsx scripts/brand-icons.ts` (con los PNG de la app y el favicon).
+
+La v2.0 cambia solo el símbolo (REQ-105, ADR-084): colores y letra siguen iguales.
 
 ## Concepto
 
@@ -19,11 +23,16 @@ familias: el corte como experiencia premium, cercana y organizada con tecnologí
 
 ## Símbolo
 
-Una tijera abierta cuyas hojas y anillo dibujan la letra griega **γ** (gamma).
+Una tijera abierta, levemente inclinada (−12°), cuyas hojas y aro dibujan la letra griega **γ**
+(gamma).
 
-1. **Las hojas**: el oficio del corte.
-2. **La forma γ**: el nombre del club.
-3. **El tornillo rojo**: el punto de precisión donde todo se une. Es el único acento de color.
+1. **Las hojas cruzadas**: una tijera de verdad; las hojas se cruzan en el tornillo. La leve
+   inclinación muestra la tijera trabajando.
+2. **La forma γ**: hojas y aro dibujan el nombre del club.
+3. **El aro rojo**: el único acento de color (`#E02B3B` sobre claro, `#F0394A` sobre navy).
+
+El tornillo y el filo de la hoja de encima van **del color del fondo**: por eso los símbolos
+sueltos vienen hechos para un fondo (blanco o navy); sobre otro fondo usa el ícono en cuadro.
 
 ## Versiones del logo
 
@@ -32,12 +41,12 @@ Usa siempre la principal; las demás solo cuando el fondo o el espacio lo exijan
 | Versión              | Uso                                                                              | Archivo                                               |
 | -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | Principal positivo   | Por defecto, fondos claros                                                       | `logo-principal-positivo.svg`, `simbolo-positivo.svg` |
-| Negativo             | Sobre navy u oscuros (tijera crema, tornillo `#F0394A`)                          | `logo-principal-negativo.svg`, `simbolo-negativo.svg` |
+| Negativo             | Sobre navy u oscuros (tijera crema, aro `#F0394A`)                               | `logo-principal-negativo.svg`, `simbolo-negativo.svg` |
 | Horizontal           | Fachadas y encabezados (símbolo a la izquierda, nombre y subtítulo a la derecha) | —                                                     |
 | Monocromo navy       | Sellos, grabados, una tinta                                                      | `simbolo-mono-navy.svg`                               |
 | Monocromo blanco     | Sobre fotos o vinilo                                                             | `simbolo-mono-blanco.svg`                             |
-| Ícono en cuadro navy | Redes, app, favicon, mangas (radio 24/100)                                       | `icono-cuadro-navy.svg`                               |
-| Ícono simplificado   | Tamaños menores a ~40 px                                                         | `icono-simplificado.svg`                              |
+| Ícono en cuadro navy | Redes, app, mangas (radio 24/100); también en crema                              | `icono-cuadro-navy.svg`, `icono-cuadro-crema.svg`     |
+| Ícono simplificado   | Favicon y tamaños menores a ~40 px (hojas anchas, aro grueso; radio 22/100)      | `icono-simplificado.svg`                              |
 
 > Los SVG de logo completo usan texto en Montserrat; para imprenta conviene convertir el texto a
 > curvas en un editor vectorial.
@@ -52,8 +61,9 @@ Usa siempre la principal; las demás solo cuando el fondo o el espacio lo exijan
 
 ## Usos incorrectos
 
-No deformar ni estirar · no cambiar los colores · no rotar ni inclinar · no agregar sombras,
-brillos ni efectos · no usar sobre fondos sin contraste · no cambiar la tipografía.
+No deformar ni estirar · no cambiar los colores · no enderezar ni girar la tijera (va siempre a
+−12°) · no agregar sombras, brillos ni efectos · no usar sobre fondos sin contraste · no cambiar
+la tipografía.
 
 ## Colores
 
@@ -69,7 +79,7 @@ Auxiliares usados en el manual: texto de párrafo `#2B3446`, líneas `#D6D1C7`, 
 en pantalla `#F0394A`, texto suave sobre navy `#D5DBE8` / `#A9B3C7`.
 
 - **Proporción**: 60 % blanco y crema · 30 % navy · 10 % rojo.
-- El rojo es solo acento (tornillo, botones, precios, detalles); nunca fondo grande.
+- El rojo es solo acento (aro del símbolo, botones, precios, detalles); nunca fondo grande.
 - Los Pantone son aproximados: validar con guía física y prueba del proveedor.
 
 ## Tipografía
@@ -86,11 +96,11 @@ Familia única: **Montserrat** (Google Fonts, gratuita).
 
 ## Uniformes
 
-- **Barberos**: filipina o camisa manga corta navy; logo bordado blanco con tornillo rojo, pecho
+- **Barberos**: filipina o camisa manga corta navy; sello crema con tijera navy y aro rojo, pecho
   izquierdo, 7–8 cm; vivo rojo en cuello o puños; pantalón negro o navy, zapato negro. Opcional:
   delantal de lona navy con correas rojas.
-- **Belleza, tintes y manicure**: filipina blanca con vivo navy en cuello y mangas; logo bordado
-  navy con tornillo rojo; pantalón navy; delantal navy impermeable para químicos.
+- **Belleza, tintes y manicure**: filipina blanca con vivo navy en cuello y mangas; sello navy con tijera crema y aro
+  rojo; pantalón navy; delantal navy impermeable para químicos.
 - **Recepción y administración**: polo crema con cuello navy y línea roja; ícono bordado navy,
   4 cm; pantalón o jean oscuro; nombre bordado opcional.
 - Tela antifluido o poliéster liso. Navy en barbería porque el pelo se nota menos que en blanco y
@@ -105,16 +115,10 @@ Familia única: **Montserrat** (Google Fonts, gratuita).
 - **Mensajes y turnos digitales**: encabezado GAMMA CLUB, "Tu turno está confirmado", día, hora y
   servicio, botón "VER MI TURNO".
 
-## Diferencias con la app hoy (pendiente de decidir, sin aplicar)
+## En la app
 
-| Tema                 | App (`src/app/globals.css`, REQ-078/ADR-047)  | Manual                                                                             |
-| -------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Azul principal       | `--color-brand: #0e1e3d`                      | `#14254A`                                                                          |
-| Rojo                 | `--color-accent: #c21e2f` (5,96:1 con blanco) | `#E02B3B` (4,59:1 con blanco: pasa AA justo)                                       |
-| Rojo sobre navy      | `--color-accent-on-brand: #ff5a68`            | `#F0394A` (3,87:1 sobre navy: sirve para el punto del logo, no para texto pequeño) |
-| Fondo                | —                                             | Crema `#F3F0EA`                                                                    |
-| Tipografía           | `system-ui`                                   | Montserrat                                                                         |
-| Íconos PWA / favicon | `public/icons/*.png` actuales                 | Ícono en cuadro navy                                                               |
-
-Aplicarlo en la app es el **Hito 21** (REQ-091, ADR-065, design §27, tareas T-240…T-245),
-aprobado por Henry el 2026-11-15.
+- Colores y letra: aplicados en el **Hito 21** (REQ-091, ADR-065, design §27).
+- Símbolo v2.0: **Hito 31** (REQ-105, ADR-084, design §37). `src/components/brand/GammaMark.tsx`
+  lo dibuja con tokens; los íconos de la app, el favicon y `logos/logo-negocio-256.png` salen de
+  `scripts/brand-icons.ts`. El logo subido en "Negocio" es una imagen aparte: hay que volver a
+  subir `logo-negocio-256.png` después de desplegar.

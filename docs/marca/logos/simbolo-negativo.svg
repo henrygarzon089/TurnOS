@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Gamma Club">
-  <polygon points="12,10 55,57 46,63" fill="#F3F0EA"/>
-  <polygon points="88,10 45,57 54,63" fill="#F3F0EA"/>
-  <path d="M50 62 C36 78 40 96 50 96 C60 96 64 78 50 62" fill="none" stroke="#F3F0EA" stroke-width="7" stroke-linejoin="round"/>
-  <circle cx="50" cy="60" r="5" fill="#F0394A"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Gamma Club"><g transform="rotate(-12 50 50)"><path d="M88 12 L44 54 L47 60 L56 53 Q74 36 88 12 Z" fill="#F3F0EA"/><path d="M12 12 L56 54 L53 60 L44 53 Q26 36 12 12 Z" fill="#F3F0EA" stroke="#14254A" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 59 C37 68 40 80 50 80 C60 80 63 68 54 59" fill="none" stroke="#F0394A" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="49" r="3" fill="#14254A"/></g></svg>

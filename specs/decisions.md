@@ -1501,3 +1501,18 @@
   por cortesía / a la venta: Henry escogió por categoría.
 - Consecuencias: una migración pequeña que Henry aplica antes del deploy; un campo más en
   Barberos que Henry llena; la web no cambia de ruta ni de datos sensibles.
+
+## ADR-084 · Hito 31: símbolo del manual de marca v2.0
+- Estado: **aceptada** (Henry, 2026-11-28: "Aprobada, constrúyela", con PA-H31-1 según la
+  propuesta)
+- Contexto: el manual v2.0 de Henry cambia el símbolo (tijera inclinada −12° con aro rojo; antes,
+  tijera recta con tornillo rojo). Colores, tipografía y reglas de uso se mantienen.
+- Decisión: (1) `GammaMark` dibuja el símbolo v2.0 completo y simplificado con los mismos tokens
+  (`fill-brand`/`fill-surface`, `stroke-accent`/`stroke-accent-mark`); el tornillo y el filo toman
+  el color del fondo. (2) `scripts/brand-icons.ts` usa el cuadro navy v2.0 y regenera íconos,
+  favicon y el PNG de 256 px. (3) Los SVG de `docs/marca/logos/` se reemplazan por los de la v2.0.
+  (4) Sin migraciones: el logo subido lo cambia Henry en "Negocio".
+- Alternativas: (a) poner la imagen del manual como archivo (PNG) en la app: pierde nitidez y los
+  tokens. (b) Esperar a otros cambios del manual: no hay más; solo cambia el símbolo.
+- Consecuencias: cambian las pruebas del símbolo (aro en vez de tornillo) y los PNG del repo; el
+  televisor, "Entrar", la invitación, la web y "Mi turno" muestran el símbolo nuevo al desplegar.

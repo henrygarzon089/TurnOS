@@ -2472,6 +2472,32 @@ otras pantallas (portada `/gamma-club`, reservar), categorías nuevas en la vitr
 
 ---
 
+### REQ-105 · Símbolo de Gamma Club según el manual de marca v2.0 — S
+
+Henry (2026-11-28) entregó el manual de marca v2.0
+(https://claude.ai/artifact/Q8P5yM5xncXiRNzbq4Yk4b): colores y letra iguales a la v1.0, símbolo
+nuevo. Pide cambiar "todo" al manual nuevo, "básicamente los íconos".
+
+- REQ-105.1 El símbolo DEBE dibujarse como en la v2.0: dos hojas que se cruzan en el tornillo,
+  inclinadas −12°, y un **aro rojo** abajo que cierra la γ; el tornillo y el filo de la hoja de
+  encima van del color del fondo. Es el único acento rojo (Rojo Gamma `#E02B3B` sobre claro,
+  `#F0394A` sobre navy). Reemplaza el "tornillo rojo" de la v1.0 en REQ-091.7 y REQ-091.9.
+- REQ-105.2 Bajo 40 px DEBE ir la versión simplificada de la v2.0 (hojas anchas sin filo, aro
+  grueso), con la misma inclinación.
+- REQ-105.3 Los íconos de la app instalada, el favicon y el PNG de 256 px para el logo del negocio
+  DEBEN ser el ícono en cuadro navy de la v2.0 (esquinas 24/100, símbolo crema, aro `#F0394A`); el
+  enmascarable sigue dejando el símbolo en el 80 % central (REQ-091.8).
+- REQ-105.4 Los SVG de `docs/marca/logos/` y su README DEBEN quedar en la v2.0 (positivo,
+  negativo, monocromos, cuadro navy y simplificado), con el enlace al manual nuevo.
+
+PA-H31-1 El logo subido del negocio (REQ-087.1) es una imagen en la base: Henry sube el PNG nuevo
+de 256 px en "Negocio" después del despliegue. (Propuesta.)
+
+Fuera de alcance del Hito 31: colores, tipografía y los íconos de trazo de la app (no cambian en
+la v2.0); uniformes, aviso de fachada y tarjeta de membresía impresos.
+
+---
+
 ## 6. Requisitos no funcionales
 
 | ID | Requisito | Criterio verificable |

@@ -23,8 +23,8 @@ function isNavy(d: Buffer, i: number) {
   );
 }
 
-describe("íconos de la marca (T-240)", () => {
-  it("REQ-091.8 el ícono enmascarable deja el símbolo dentro del 80 % central", async () => {
+describe("íconos de la marca (T-240; v2.0 en T-341)", () => {
+  it("REQ-091.8 REQ-105.3 el ícono enmascarable deja el símbolo dentro del 80 % central", async () => {
     const { data, w, h } = await pixels("public/icons/icon-512-maskable.png");
     expect([w, h]).toEqual([512, 512]);
     const r = 0.4 * w;
@@ -57,7 +57,7 @@ describe("íconos de la marca (T-240)", () => {
     expect(isNavy(apple.data, 0)).toBe(true); // esquina a sangre, sin transparencia
   });
 
-  it("REQ-091.8 el centro del ícono es navy con el símbolo crema y el tornillo rojo", async () => {
+  it("REQ-091.8 REQ-105.3 el ícono es el cuadro navy con el símbolo crema y el aro rojo", async () => {
     const { data, w } = await pixels("public/icons/icon-512.png");
     const colors = new Set<string>();
     for (let i = 0; i < data.length; i += 4) {
@@ -69,11 +69,21 @@ describe("íconos de la marca (T-240)", () => {
     expect(w).toBe(512);
   });
 
-  it("REQ-091.8 el favicon trae 16, 32 y 48 px", () => {
+  it("REQ-091.8 REQ-105.3 el favicon trae 16, 32 y 48 px", () => {
     const buf = readFileSync(join(root, "src/app/favicon.ico"));
     expect(buf.readUInt16LE(2)).toBe(1);
     const n = buf.readUInt16LE(4);
     const sizes = Array.from({ length: n }, (_, i) => buf.readUInt8(6 + 16 * i));
     expect(sizes).toEqual([16, 32, 48]);
+  });
+
+  it("REQ-105.3 el PNG del logo del negocio es el ícono en cuadro navy de 256 px", async () => {
+    const { data, w, h } = await pixels("docs/marca/logos/logo-negocio-256.png");
+    expect([w, h]).toEqual([256, 256]);
+    // fondo del aro: (50,80) inclinado −12° cae cerca de (56,79) en la caja de 100
+    const ring = (Math.round(0.79 * h) * w + Math.round(0.562 * w)) * 4;
+    expect([data[ring], data[ring + 1], data[ring + 2]]).toEqual([240, 57, 74]); // aro #F0394A
+    expect(data[3]).toBe(0); // esquina redondeada (24/100) transparente
+    expect(isNavy(data, (20 * w + 128) * 4)).toBe(true); // borde de arriba navy
   });
 });

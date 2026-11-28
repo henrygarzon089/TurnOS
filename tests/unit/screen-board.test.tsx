@@ -162,6 +162,6 @@ describe("T-243 marca en el televisor (REQ-091.10)", () => {
   it("REQ-091.10 el televisor lleva el símbolo de Gamma Club en negativo, no las iniciales", () => {
     const html = render(VIEW);
     expect(html).toContain('data-variant="negativo"');
-    expect(html).toContain("fill-accent-mark");
+    expect(html).toContain("stroke-accent-mark"); // aro rojo sobre navy (v2.0, REQ-105.1)
   });
 });
