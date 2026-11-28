@@ -3416,17 +3416,20 @@ T-088 y T-089 quedan libres (reservados para el Hito 8 si hace falta partir una 
 > Renumerado (2026-11-28): se propuso como Hito 30, REQ-104, ADR-083 y T-330…T-332, pero esos
 > números ya los tenía la agenda compartida con Fresha (rama `claude/puente-google-calendar`).
 
-### [ ] T-340 · Símbolo v2.0 en el código
+### [x] T-340 · Símbolo v2.0 en el código
 - REQ: REQ-105.1, REQ-105.2 · `GammaMark.tsx`, `brand-mark.test.tsx`.
 - Modelo: Opus 5.5. Complejidad: baja.
 
-### [ ] T-341 · Íconos, favicon y archivos de marca v2.0
+### [x] T-341 · Íconos, favicon y archivos de marca v2.0
 - REQ: REQ-105.3, REQ-105.4 · `scripts/brand-icons.ts`, `public/icons/`, `favicon.ico`,
   `docs/marca/`.
 - Modelo: Opus 5.5. Complejidad: baja.
+- Nota (2026-11-28): el script ahora también escribe los SVG de `docs/marca/logos/` (una sola
+  fuente) y agrega `icono-cuadro-crema.svg` (versión en cuadro crema del manual). Los símbolos
+  sueltos llevan el tornillo y el filo de blanco (positivo) o navy (negativo).
 
 ### [ ] T-342 · Validación Hito 31
-- Terminado: `pnpm trace --hito=30` sin huecos; desplegado; Henry sube el logo nuevo en "Negocio",
+- Terminado: `pnpm trace --hito=31` sin huecos; desplegado; Henry sube el logo nuevo en "Negocio",
   reinstala la app si quiere ver el ícono nuevo y aprueba (ADR nuevo).
 
 ---

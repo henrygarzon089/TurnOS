@@ -1,8 +1,8 @@
 /**
- * Íconos de la app y PNG de la marca Gamma Club (REQ-091.8, design §27.4, T-240).
+ * Íconos de la app y archivos de la marca Gamma Club (REQ-091.8, REQ-105; design §27.4 y §37).
  *
- * Se corre una vez a mano (`pnpm tsx scripts/brand-icons.ts`) y los PNG quedan en el repo; el build
- * no lo usa. Fuente: el símbolo del manual de marca (`docs/marca/logos/`).
+ * Se corre a mano (`pnpm tsx scripts/brand-icons.ts`) y lo que escribe queda en el repo; el build
+ * no lo usa. Fuente: el manual de marca v2.0 (docs/marca/README.md), con sus trazos tal cual.
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,27 +10,99 @@ import sharp from "sharp";
 
 const NAVY = "#14254A";
 const CREAM = "#F3F0EA";
+const WHITE = "#FFFFFF";
+const RED = "#E02B3B";
 const RED_ON_NAVY = "#F0394A";
 
-/** Las cuatro piezas del símbolo en su caja de 100 × 100 (docs/marca/logos/simbolo-*.svg). */
-function symbol(fill: string, screw: string, stroke = 7, screwR = 5): string {
+const TILT = "rotate(-12 50 50)";
+
+/**
+ * Símbolo completo v2.0 en su caja de 100 × 100: hojas, aro rojo y tornillo. `ground` es el color
+ * del fondo, que llevan el tornillo y el filo de la hoja de encima.
+ */
+function symbol(blade: string, ground: string, ring: string): string {
   return [
-    `<polygon points="12,10 55,57 46,63" fill="${fill}"/>`,
-    `<polygon points="88,10 45,57 54,63" fill="${fill}"/>`,
-    `<path d="M50 62 C36 78 40 96 50 96 C60 96 64 78 50 62" fill="none" stroke="${fill}" stroke-width="${stroke}" stroke-linejoin="round"/>`,
-    `<circle cx="50" cy="60" r="${screwR}" fill="${screw}"/>`,
+    `<g transform="${TILT}">`,
+    `<path d="M88 12 L44 54 L47 60 L56 53 Q74 36 88 12 Z" fill="${blade}"/>`,
+    `<path d="M12 12 L56 54 L53 60 L44 53 Q26 36 12 12 Z" fill="${blade}" stroke="${ground}" stroke-width="2.5" stroke-linejoin="round"/>`,
+    `<path d="M46 59 C37 68 40 80 50 80 C60 80 63 68 54 59" fill="none" stroke="${ring}" stroke-width="6" stroke-linecap="round"/>`,
+    `<circle cx="50" cy="49" r="3" fill="${ground}"/>`,
+    `</g>`,
   ].join("");
 }
 
-/** Ícono en cuadro navy del manual (esquinas 24/100). */
-export const ICON_SQUARE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="${NAVY}"/><g transform="translate(15,12) scale(0.7)">${symbol(CREAM, RED_ON_NAVY, 9, 7)}</g></svg>`;
+/** Versión simplificada v2.0 (≤ 40 px): hojas anchas sin filo y aro grueso. */
+function simpleSymbol(blade: string, ring: string): string {
+  return [
+    `<g transform="${TILT}">`,
+    `<path d="M90 8 L42 56 L48 64 L58 54 Q76 36 90 8 Z" fill="${blade}"/>`,
+    `<path d="M10 8 L58 56 L52 64 L42 54 Q24 36 10 8 Z" fill="${blade}"/>`,
+    `<circle cx="50" cy="74" r="10" fill="none" stroke="${ring}" stroke-width="10"/>`,
+    `</g>`,
+  ].join("");
+}
 
-/**
- * Centro del símbolo y radio que lo encierra, en unidades de la caja de 100: las puntas de las
- * hojas (12,10) y (88,10) son lo más lejano a (50,55).
- */
-export const SYMBOL_CENTER = { x: 50, y: 55 };
-export const SYMBOL_RADIUS = Math.hypot(38, 45) + 3.5; // + medio trazo del anillo
+const svg = (viewBox: string, body: string, label = "Gamma Club") =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-label="${label}">${body}</svg>\n`;
+
+/** Ícono en cuadro navy del manual (esquinas 24/100): el símbolo ocupa la caja entera. */
+export const ICON_SQUARE_SVG = svg(
+  "0 0 100 100",
+  `<rect width="100" height="100" rx="24" fill="${NAVY}"/>${symbol(CREAM, NAVY, RED_ON_NAVY)}`,
+);
+
+/** Puntos del contorno del símbolo (con medio trazo) antes de inclinarlo. */
+function outline(): [number, number][] {
+  const pts: [number, number][] = [
+    [88, 12],
+    [12, 12],
+    [44, 54],
+    [47, 60],
+    [56, 53],
+    [56, 54],
+    [53, 60],
+    [44, 53],
+  ];
+  // aro: curva de Bézier con medio trazo (3) alrededor de cada punto
+  const c = [
+    [46, 59],
+    [37, 68],
+    [40, 80],
+    [50, 80],
+    [60, 80],
+    [63, 68],
+    [54, 59],
+  ];
+  for (const seg of [c.slice(0, 4), c.slice(3, 7)]) {
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20;
+      const k = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t ** 2, t ** 3];
+      const x = k.reduce((a, w, j) => a + w * seg[j][0], 0);
+      const y = k.reduce((a, w, j) => a + w * seg[j][1], 0);
+      for (let a = 0; a < 8; a++)
+        pts.push([x + 3 * Math.cos((a * Math.PI) / 4), y + 3 * Math.sin((a * Math.PI) / 4)]);
+    }
+  }
+  return pts;
+}
+
+/** El contorno ya inclinado −12° alrededor de (50,50), como lo dibuja `TILT`. */
+function tilted(): [number, number][] {
+  const r = (-12 * Math.PI) / 180;
+  return outline().map(([x, y]) => [
+    50 + (x - 50) * Math.cos(r) - (y - 50) * Math.sin(r),
+    50 + (x - 50) * Math.sin(r) + (y - 50) * Math.cos(r),
+  ]);
+}
+
+/** Centro de la caja que encierra el símbolo inclinado y radio que lo contiene todo. */
+const T = tilted();
+export const SYMBOL_CENTER = {
+  x: (Math.min(...T.map((p) => p[0])) + Math.max(...T.map((p) => p[0]))) / 2,
+  y: (Math.min(...T.map((p) => p[1])) + Math.max(...T.map((p) => p[1]))) / 2,
+};
+export const SYMBOL_RADIUS =
+  Math.max(...T.map(([x, y]) => Math.hypot(x - SYMBOL_CENTER.x, y - SYMBOL_CENTER.y))) + 1.25; // + filo
 
 /**
  * Fondo navy a sangre (las esquinas las pone el sistema) y símbolo dentro del círculo de la zona
@@ -40,11 +112,44 @@ export function fullBleedSvg(size: number, safeFraction = 0.74): string {
   const scale = ((size * safeFraction) / 2 / SYMBOL_RADIUS).toFixed(4);
   const tx = (size / 2 - SYMBOL_CENTER.x * Number(scale)).toFixed(2);
   const ty = (size / 2 - SYMBOL_CENTER.y * Number(scale)).toFixed(2);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${NAVY}"/><g transform="translate(${tx},${ty}) scale(${scale})">${symbol(CREAM, RED_ON_NAVY)}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}"><rect width="${size}" height="${size}" fill="${NAVY}"/><g transform="translate(${tx},${ty}) scale(${scale})">${symbol(CREAM, NAVY, RED_ON_NAVY)}</g></svg>`;
 }
 
-/** Ícono simplificado (≤ 40 px) en cuadro navy, para el favicon. */
-const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="${NAVY}"/><g transform="translate(10,8) scale(0.8)"><polygon points="8,6 60,57 42,68" fill="${CREAM}"/><polygon points="92,6 40,57 58,68" fill="${CREAM}"/><circle cx="50" cy="82" r="13" fill="none" stroke="${RED_ON_NAVY}" stroke-width="12"/></g></svg>`;
+/** Versión simplificada en cuadro navy (esquinas 22/100), para el favicon. */
+const FAVICON_SVG = svg(
+  "0 0 100 100",
+  `<rect width="100" height="100" rx="22" fill="${NAVY}"/>${simpleSymbol(CREAM, RED_ON_NAVY)}`,
+);
+
+/** Logo principal: símbolo arriba, nombre y descriptor abajo (manual, pág. 04). */
+function mainLogo(bg: string, blade: string, ring: string, name: string, tag: string): string {
+  return svg(
+    "0 0 400 300",
+    `<rect width="400" height="300" fill="${bg}"/><g transform="translate(150,30)">${symbol(blade, bg, ring)}</g>` +
+      `<text x="203" y="190" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="600" font-size="30" letter-spacing="9" fill="${name}">GAMMA CLUB</text>` +
+      `<text x="201" y="220" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4" fill="${tag}">CUIDADO PERSONAL PREMIUM</text>`,
+    "Gamma Club, cuidado personal premium",
+  );
+}
+
+/**
+ * Archivos de docs/marca/logos/ (REQ-105.4). Los símbolos sueltos no traen fondo: el tornillo y
+ * el filo van del fondo para el que están hechos (blanco o navy).
+ */
+export const LOGO_FILES: Record<string, string> = {
+  "simbolo-positivo.svg": svg("0 0 100 100", symbol(NAVY, WHITE, RED)),
+  "simbolo-negativo.svg": svg("0 0 100 100", symbol(CREAM, NAVY, RED_ON_NAVY)),
+  "simbolo-mono-navy.svg": svg("0 0 100 100", symbol(NAVY, WHITE, NAVY)),
+  "simbolo-mono-blanco.svg": svg("0 0 100 100", symbol(WHITE, NAVY, WHITE)),
+  "icono-cuadro-navy.svg": ICON_SQUARE_SVG,
+  "icono-cuadro-crema.svg": svg(
+    "0 0 100 100",
+    `<rect width="100" height="100" rx="24" fill="${CREAM}"/>${symbol(NAVY, CREAM, RED)}`,
+  ),
+  "icono-simplificado.svg": FAVICON_SVG,
+  "logo-principal-positivo.svg": mainLogo(WHITE, NAVY, RED, NAVY, "#4A4F5C"),
+  "logo-principal-negativo.svg": mainLogo(NAVY, CREAM, RED_ON_NAVY, WHITE, "#D5DBE8"),
+};
 
 async function png(svg: string, size: number): Promise<Buffer> {
   return sharp(Buffer.from(svg), { density: 72 * Math.max(1, size / 100) })
@@ -94,6 +199,8 @@ async function main() {
       ]),
     ],
   ];
+  for (const [name, body] of Object.entries(LOGO_FILES))
+    out.push([join(root, "docs/marca/logos", name), Buffer.from(body)]);
   for (const [path, data] of out) {
     writeFileSync(path, data);
     console.log(`brand-icons: ${path.replace(root + "/", "")} (${data.length} bytes)`);

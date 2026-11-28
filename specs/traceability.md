@@ -1,6 +1,6 @@
 # Matriz de trazabilidad
 
-> Generada por `scripts/traceability.ts` el 2026-11-21.
+> Generada por `scripts/traceability.ts` el 2026-11-28.
 > Estado: **cubierto** = tareas hechas y prueba existente · **prueba escrita** = prueba existe, tarea sin cerrar · **sin prueba** = falta.
 
 | CA | Requisito | Tareas | Pruebas | Estado |
@@ -608,3 +608,7 @@
 | REQ-103.5 |  | T-320 (hecha), T-321 (hecha), T-322 (hecha), T-324 (hecha) | site-accordion.test.tsx, 0082_site_bio_menu.sql | cubierto |
 | REQ-103.6 |  | T-320 (hecha), T-321 (hecha), T-322 (hecha), T-324 (hecha) | site-accordion.spec.ts, site-accordion.test.tsx | cubierto |
 | REQ-103.7 |  | T-320 (hecha), T-321 (hecha), T-322 (hecha), T-324 (hecha) | site-accordion.test.tsx, site-home.test.tsx | cubierto |
+| REQ-105.1 |  | T-340 (hecha), T-341 (hecha) | brand-mark.test.tsx | cubierto |
+| REQ-105.2 |  | T-340 (hecha), T-341 (hecha) | brand-mark.test.tsx | cubierto |
+| REQ-105.3 |  | T-340 (hecha), T-341 (hecha) | brand-icons.test.ts | cubierto |
+| REQ-105.4 |  | T-340 (hecha), T-341 (hecha) | brand-mark.test.tsx | cubierto |
