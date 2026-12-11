@@ -13,7 +13,11 @@
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git add -A*)",
-      "Bash(git add .*)",
+      "Bash(git add .)",
+      "Bash(git add . *)",
+      "Bash(git add ./)",
+      "Bash(git add --all*)",
+      "Bash(git add -u*)",
       "Bash(rm -rf*)"
     ],
     "ask": ["Bash(git push*)", "Bash(supabase db push*)", "Bash(vercel --prod*)"]
